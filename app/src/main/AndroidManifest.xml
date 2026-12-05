@@ -1,0 +1,43 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <!-- 주차 위치 정적 지도(OSM 타일)를 저장 시점에 받아오는 용도로만 사용 (v1.1.9~).
+       위젯 표시 중에는 네트워크를 쓰지 않는다. -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <!-- 사진 EXIF의 위치정보 읽기 전용 (위치 추적 권한 아님). 안드로이드 10+는 이 권한이
+       없으면 선택한 사진의 EXIF GPS를 가려서(redaction) 돌려준다. -->
+  <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"/>
+  <!-- 주차 촬영 시 위치 동시 수신 (v1.1.10~). 삼성 카메라 인텐트 촬영 파일에는 EXIF GPS가
+       없어(실기기 로그로 확정), 카메라 촬영분에 한해 촬영 파일에 GPS가 없을 때만 저장
+       순간의 위치를 받아 보충한다. 갤러리 선택분에는 적용하지 않는다(옛 사진에 현재
+       위치를 붙이면 안 됨). -->
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <!-- 재부팅 후에도 자정 리셋 알람을 다시 걸기 위한 권한 (v1.1.11, 일반 권한). -->
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <!-- 주차 자동 감지 (v1.1.20): 활동 인식(차에서 내림 전이)용 런타임 권한.
+       자동 감지를 켤 때만 요청한다. -->
+  <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+  <application android:name=".App" android:label="생활 위젯" android:icon="@drawable/app_icon" android:theme="@style/AppTheme" android:allowBackup="false" android:enableOnBackInvokedCallback="false">
+    <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name=".MemoActivity" android:label="주차 메모" android:exported="false" android:theme="@android:style/Theme.Material.Light.Dialog" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize|stateVisible"/>
+    <!-- 주차 자동 감지 전이 수신 (v1.1.20): 우리가 만든 PendingIntent으로만 불린다. -->
+    <receiver android:name=".AutoParkReceiver" android:exported="false"/>
+    <activity android:name=".LogActivity" android:label="생활 위젯 로그" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.photos" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/photo_paths"/>
+    </provider>
+    <!-- 자정 리셋은 DATE_CHANGED(정적 리시버로 전달되지 않음) 대신 AlarmManager로
+         예약한다 (v1.1.11). BOOT_COMPLETED·TIME_SET·TIMEZONE_CHANGED 때 재예약. -->
+    <receiver android:name=".Widgets$Med" android:label="복용 체크" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_med"/>
+    </receiver>
+    <receiver android:name=".Widgets$Park" android:label="주차 위치" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_park"/>
+    </receiver>
+  </application>
+</manifest>
