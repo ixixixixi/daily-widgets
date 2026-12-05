@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="14dp" android:paddingRight="10dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:background="@drawable/bg_med">
+ <ImageView android:id="@+id/widget_icon" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_pill" android:contentDescription="복용 체크"/>
+ <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginLeft="10dp" android:orientation="vertical">
+  <TextView android:id="@+id/widget_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:textColor="#164B37" android:textSize="18sp" android:textStyle="bold"/>
+  <TextView android:id="@+id/widget_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="#3D5A4F" android:textSize="12sp"/>
+ </LinearLayout>
+ <TextView android:id="@+id/widget_action" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="58dp" android:layout_marginLeft="8dp" android:paddingLeft="14dp" android:paddingRight="14dp" android:gravity="center" android:text="ON" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:background="@drawable/bg_btn_on"/>
+ <TextView android:id="@+id/widget_detail" android:layout_width="34dp" android:layout_height="36dp" android:layout_marginLeft="6dp" android:gravity="center" android:text="▼" android:textColor="#164B37" android:textSize="15sp" android:textStyle="bold" android:background="@drawable/bg_btn_off"/>
+</LinearLayout>
